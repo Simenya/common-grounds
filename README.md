@@ -32,7 +32,7 @@ Same facts and wording where the two overlap (partnership, lifecycle, Nakifuuma,
 
 ## Before launch
 
-- Confirm CGSC's exact legal name, office address (Lafayette, Colorado is taken from the Regena partnership page) and a contact mailbox (the deck lists a personal Gmail).
+- Confirm CGSC's exact legal name and a street or office address (none is shown), and whether to keep the personal Gmail addresses from the deck or move to company mailboxes.
 - Confirm Prof. Amadei's bio wording and add a portrait.
 - Add a privacy notice if the enquiry form moves beyond `mailto:`.
 - Add `sitemap.xml`, `robots.txt` and a share image.

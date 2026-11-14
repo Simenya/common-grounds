@@ -6,6 +6,6 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es
 var f=d.getElementById("enquiry");
 if(f){f.addEventListener("submit",function(e){e.preventDefault();var g=function(k){return f.elements[k].value};
 var body="Name: "+g("name")+"\nOrganisation: "+g("org")+"\nI am a: "+g("who")+"\n\n"+g("msg");
-location.href="mailto:bamadei@gmail.com?subject="+encodeURIComponent("CGSC enquiry from "+g("name"))+"&body="+encodeURIComponent(body);
-var s=d.getElementById("fs");if(s){s.hidden=false;s.textContent="Opening your email app with your message. If nothing opens, write to bamadei@gmail.com."}})}
+location.href="mailto:bamadei@gmail.com,peter.Nzabanita@gmail.com?subject="+encodeURIComponent("CGSC enquiry from "+g("name"))+"&body="+encodeURIComponent(body);
+var s=d.getElementById("fs");if(s){s.hidden=false;s.textContent="Opening your email app with your message. If nothing opens, write to bamadei@gmail.com or peter.Nzabanita@gmail.com."}})}
 })();

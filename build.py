@@ -4,6 +4,7 @@ import os
 ROOT=os.path.dirname(os.path.abspath(__file__))
 REGENA="https://simenya.github.io/regena-systems/"
 CGSC_EMAIL="bamadei@gmail.com"
+PETER_EMAIL="peter.Nzabanita@gmail.com"
 
 def ic(name):
     P={"compass":'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
@@ -44,7 +45,7 @@ def footer():
 <p style="margin-top:20px;max-width:320px;font-size:.93rem">Systems thinking, community engineering, and the discipline to stay until what we build is still working.</p></div>
 <div><h4>Explore</h4><a href="about.html">About</a><a href="approach.html">Approach</a><a href="services.html">Services</a><a href="partnership.html">Partnership</a></div>
 <div><h4>Engage</h4><a href="contact.html#enquire">Work with us</a><a href="contact.html">Contact</a><a href="{REGENA}" target="_blank" rel="noopener">Regena Systems Africa</a></div>
-<div><h4>Contact</h4><a href="mailto:{CGSC_EMAIL}">{CGSC_EMAIL}</a><a href="tel:+13039298167">+1 303-9298167</a><span style="font-size:.93rem">Lafayette, Colorado, USA</span></div>
+<div><h4>Contact</h4><a href="mailto:{CGSC_EMAIL}">{CGSC_EMAIL}</a><a href="tel:+13039298167">+1 303-9298167</a><a href="mailto:{PETER_EMAIL}">{PETER_EMAIL}</a><a href="tel:+256784290258">+256-784290258</a></div>
 </div>
 <p class="legal">&copy; 2026 Common Ground Solutions Center, LLC &middot; United States. In partnership with <a href="{REGENA}" target="_blank" rel="noopener">Regena Systems Africa Ltd</a> (Uganda), a separate company. CGSC does not build, install or operate infrastructure; delivery in Africa is by Regena under separate contracts.</p></div></footer>'''
 
@@ -291,11 +292,8 @@ def contact():
     b=f'''<section class="sec"><div class="wrap split">
 <div class="rv"><p class="eyebrow">Get in touch</p><h2 style="margin-top:12px">Navigate complexity with clarity, compassion, and rigor</h2><p class="lead" style="margin-top:16px">If you are looking for a partner to help you do development differently, we invite you to join us.</p>
 <div style="margin-top:32px">
-<div class="contact-line">{ic("people")}<div><small>Contact</small><strong>Bernard Amadei, PhD, NAE</strong></div></div>
-<div class="contact-line">{ic("phone")}<div><small>Phone</small><a href="tel:+13039298167">+1 303-9298167</a></div></div>
-<div class="contact-line">{ic("mail")}<div><small>Email</small><a href="mailto:{CGSC_EMAIL}">{CGSC_EMAIL}</a></div></div>
-<div class="contact-line">{ic("pin")}<div><small>Office</small>Lafayette, Colorado, USA</div></div>
-<div class="contact-line" style="border-bottom:1px solid var(--line)">{ic("link")}<div><small>Delivery partner in Uganda</small><a href="{REGENA}" target="_blank" rel="noopener"><strong>Regena Systems Africa Ltd</strong></a><br><span class="muted" style="font-size:.9rem">Peter Nzabanita, MS &middot; +256-784290258</span></div></div></div></div>
+<div class="contact-line">{ic("people")}<div><small>Contact</small><strong>Bernard Amadei, PhD, NAE</strong><br><a href="tel:+13039298167">+1 303-9298167</a><br><a href="mailto:{CGSC_EMAIL}">{CGSC_EMAIL}</a></div></div>
+<div class="contact-line" style="border-bottom:1px solid var(--line)">{ic("people")}<div><small>Contact</small><strong>Peter Nzabanita, MS</strong><br><a href="tel:+256784290258">+256-784290258</a><br><a href="mailto:{PETER_EMAIL}">{PETER_EMAIL}</a></div></div></div></div>
 <div class="card rv" id="enquire" style="padding:36px"><h3 style="font-family:var(--serif);font-size:1.5rem">Work with us</h3><p style="margin-bottom:20px">Tell us about the community, the challenge and who is involved.</p>
 <form class="f" id="enquiry">
 <div class="row2"><label>Full name<input name="name" required autocomplete="name"></label><label>Organisation <span class="muted">(optional)</span><input name="org" autocomplete="organization"></label></div>
