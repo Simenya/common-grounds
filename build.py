@@ -64,8 +64,8 @@ def page(fname,title,desc,body,hero=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#123D2A">{FONTS}<link rel="stylesheet" href="assets/styles.css?v=20261202-3"></head>
-<body>{header(fname)}<main id="main">{hero}{body}</main>{footer()}<script src="assets/site.js?v=20261202-3"></script></body></html>'''
+<meta name="theme-color" content="#123D2A">{FONTS}<link rel="stylesheet" href="assets/styles.css?v=20261202-4"></head>
+<body>{header(fname)}<main id="main">{hero}{body}</main>{footer()}<script src="assets/site.js?v=20261202-4"></script></body></html>'''
     open(os.path.join(ROOT,fname),"w").write(html)
 
 def phero(eb,h,lead):
