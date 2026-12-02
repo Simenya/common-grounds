@@ -38,6 +38,7 @@ def header(cur):
 <a href="index.html"{" aria-current=page" if cur=='index.html' else ""}>Home</a>
 <details class="nav-drop{about_active}"><summary>About</summary><div class="nav-menu">
 <a href="about.html"{" aria-current=page" if cur=='about.html' else ""}>About CGSC</a>
+<a href="about.html#leadership">Leadership</a>
 <a href="approach.html"{" aria-current=page" if cur=='approach.html' else ""}>Our approach</a>
 <a href="partnership.html"{" aria-current=page" if cur=='partnership.html' else ""}>CGSC &amp; Regena</a>
 <a href="{REGENA}" target="_blank" rel="noopener">Visit Regena Systems</a>
