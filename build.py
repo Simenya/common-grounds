@@ -2,7 +2,7 @@
 """Builds the static CGSC site. Run: python3 build.py  (writes *.html next to this file)."""
 import os
 ROOT=os.path.dirname(os.path.abspath(__file__))
-REGENA="https://simenya.github.io/regena-systems/"
+REGENA="https://regena-systems.com/"
 CGSC_EMAIL="bamadei@gmail.com"
 PETER_EMAIL="peter.Nzabanita@gmail.com"
 
@@ -24,18 +24,27 @@ def ic(name):
        "pin":'<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'}
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>'
 
-MARK='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0E2238"/><circle cx="16" cy="20" r="8.5" fill="none" stroke="#E3C170" stroke-width="2"/><circle cx="24" cy="20" r="8.5" fill="none" stroke="#fff" stroke-width="2"/></svg>'
+MARK='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#123D2A"/><circle cx="16" cy="20" r="8.5" fill="none" stroke="#F0A15F" stroke-width="2"/><circle cx="24" cy="20" r="8.5" fill="none" stroke="#fff" stroke-width="2"/></svg>'
 RINGS='<svg class="rings" viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="220"/></svg>'
 
-NAV=[("index.html","Home"),("about.html","About"),("approach.html","Approach"),("services.html","Services"),("partnership.html","Partnership"),("contact.html","Contact")]
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">'
 
 def header(cur):
-    links="".join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV)
+    about_active=' active' if cur in ('about.html','approach.html','partnership.html') else ''
     return f'''<a class="sr" href="#main">Skip to content</a>
 <header class="top"><div class="wrap in">
 <a class="brand" href="index.html" aria-label="Common Ground Solutions Center, home">{MARK}<span><b>Common Ground</b><span>Solutions Center</span></span></a>
-<nav class="main" id="main-nav" aria-label="Primary">{links}<a class="btn btn-gold" style="color:#fff;margin-left:8px" href="contact.html#enquire">Work with us</a></nav>
+<nav class="main" id="main-nav" aria-label="Primary">
+<a href="index.html"{" aria-current=page" if cur=='index.html' else ""}>Home</a>
+<details class="nav-drop{about_active}"><summary>About</summary><div class="nav-menu">
+<a href="about.html"{" aria-current=page" if cur=='about.html' else ""}>About CGSC</a>
+<a href="approach.html"{" aria-current=page" if cur=='approach.html' else ""}>Our approach</a>
+<a href="partnership.html"{" aria-current=page" if cur=='partnership.html' else ""}>CGSC &amp; Regena</a>
+<a href="{REGENA}" target="_blank" rel="noopener">Visit Regena Systems</a>
+</div></details>
+<a href="services.html"{" aria-current=page" if cur=='services.html' else ""}>Services</a>
+<a class="btn btn-gold contact-btn" href="contact.html#enquire"{" aria-current=page" if cur=='contact.html' else ""}>Contact</a>
+</nav>
 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>'''
 
@@ -54,8 +63,8 @@ def page(fname,title,desc,body,hero=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0E2238">{FONTS}<link rel="stylesheet" href="assets/styles.css"></head>
-<body>{header(fname)}<main id="main">{hero}{body}</main>{footer()}<script src="assets/site.js"></script></body></html>'''
+<meta name="theme-color" content="#123D2A">{FONTS}<link rel="stylesheet" href="assets/styles.css?v=20261202-2"></head>
+<body>{header(fname)}<main id="main">{hero}{body}</main>{footer()}<script src="assets/site.js?v=20261202-2"></script></body></html>'''
     open(os.path.join(ROOT,fname),"w").write(html)
 
 def phero(eb,h,lead):
@@ -85,52 +94,52 @@ def step(n,t,d): return f'<div class="step rv"><div class="num">{n:02d}</div><h3
 # ---------------- HOME
 def home():
     hero=f'''<section class="hero">{RINGS}<div class="wrap">
-<p class="eyebrow">Common Ground Solutions Center</p>
-<h1>Navigate complexity with clarity, compassion, and <em>rigor</em>.</h1>
-<p class="lead">Systems thinking, community engineering, and the discipline to stay until what we build is still working.</p>
-<div class="cta-row"><a class="btn btn-gold" href="approach.html">Our approach</a><a class="btn btn-line" href="contact.html#enquire">Work with us</a></div>
+<p class="hero-kicker">Common Ground Solutions Center</p>
+<h1><em>Transformative</em>, <em>Systemic</em>, and <em>Compassionate</em> Solutions for Development and Peace</h1>
+<div class="cta-row"><a class="btn btn-gold" href="approach.html">Our approach</a><a class="btn btn-line" href="#why">Learn more</a></div>
 <div class="partner-strip"><span>In partnership with</span><a href="{REGENA}" target="_blank" rel="noopener">Regena Systems Africa Ltd</a><span class="sep">|</span><strong>CGSC models it. Regena proves it.</strong></div>
-<div class="domains"><span>Water</span><span>Sanitation</span><span>Renewable energy</span><span>Resource recovery</span><span>Shelter</span><span>Food systems</span><span>Rural engineering</span></div>
 </div></section>'''
-    b=f'''<section class="sec"><div class="wrap">
-{head("The context","Today&rsquo;s hardest problems resist single-sector fixes.","Rising instability, climate disruption, deepening inequality and forced migration are interlocking pressures. Real progress rarely arrives as an external fix. It emerges from communities themselves, supported with empathy, systems thinking and transdisciplinary partnership.")}
-<p class="quote rv">&ldquo;Progress emerges from within communities, not from solutions delivered to them.&rdquo;</p>
-<div class="pillars rv"><div><span class="num">01</span><h3>Rising instability</h3></div><div><span class="num">02</span><h3>Climate disruption</h3></div><div><span class="num">03</span><h3>Deepening inequality</h3></div><div><span class="num">04</span><h3>Forced migration</h3></div></div>
+    b=f'''<section class="sec" id="why"><div class="wrap why-layout">
+<div class="section-intro rv"><h2>A System-Based Approach</h2><p class="lead">CGSC and Regena Systems Africa Ltd employ a systems-aware methodology to help decision-makers and practitioners develop scenarios for community development at the community scale. We use system dynamics tools and transdisciplinary collaboration to model complex problems and identify leverage points for long-term synergistic impact.</p></div>
+<figure class="system-graphic rv"><img src="assets/cgsc-system-graphic.png" alt="Human development, human security and peacebuilding combine to create resilient communities"></figure>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-{head("Focus areas","Where we concentrate our work")}
-<div class="grid g3">{card("people","Human development","Building the conditions that allow all individuals to realize their full potential.")}{card("shield","Human security","Identifying and addressing localized risks that threaten well-being and stability.")}{card("heart","Peacebuilding","Facilitating inclusive, systems-aware processes that address root causes, reconcile differences, and strengthen social cohesion.")}</div>
+<section class="mission-band"><div class="wrap mission-grid">
+<div class="rv"><h2 class="mission-title">Our mission</h2></div>
+<div class="rv"><p class="mission-copy">To help communities, governments and allies co-create integrated solutions that are defined, owned and led locally—and still working when anyone checks back.</p>
+<ul class="mission-points"><li>Community-defined</li><li>Locally owned</li><li>Built to last</li></ul>
+<a class="link light-link" href="about.html">Our purpose and leadership &rarr;</a></div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
-<div class="rv"><p class="eyebrow">How we work</p><h2 style="margin-top:12px">Peace, sustainability, and climate security are inseparable</h2><p class="lead" style="margin-top:18px">We use system dynamics tools, transdisciplinary collaboration, and adaptive management to help stakeholders model complex problems, explore feedback loops, and identify leverage points for long-term synergistic impact.</p><p style="margin-top:20px"><a class="link" href="approach.html">Explore our approach &rarr;</a></p></div>
-<div class="grid" style="gap:16px">
-<div class="card rv"><span class="pill">Sustainable</span><p style="margin-top:12px">A sustainable community must be peaceful and climate-resilient.</p></div>
-<div class="card rv"><span class="pill">Peaceful</span><p style="margin-top:12px">A peaceful community must promote environmental stewardship and social inclusion.</p></div>
-<div class="card rv"><span class="pill">Climate-secure</span><p style="margin-top:12px">A climate-secure community must be geopolitically stable and committed to sustainable development.</p></div></div>
-</div></section>
+<section class="sec" id="four-rs"><div class="wrap">
+<div class="section-intro rv"><h2>The 4Rs Approach</h2><p class="lead">Our framework for integrated, community-led development and peacebuilding.</p></div>
+<ol class="four-r rv">
+<li><span>R1</span><div><h3>The right solutions</h3><p>Designed with clarity of purpose and minimum adverse impact on people and ecosystems.</p></div></li>
+<li><span>R2</span><div><h3>Rightly done</h3><p>Co-created with communities in ways that honor their knowledge, culture, and lived experience.</p></div></li>
+<li><span>R3</span><div><h3>For the right reasons</h3><p>Driven by ethical intent and grounded in long-term thinking, not short-term expediency.</p></div></li>
+<li><span>R4</span><div><h3>With the right mindset</h3><p>Based on the right mindset and respectful of context and scale.</p></div></li>
+</ol></div></section>
 
-<section class="sec mist"><div class="wrap">
-{head("Our services","Support across the full project lifecycle","From ideation to evaluation.")}
-<div class="grid g4">{card("compass","Strategic design &amp; planning","Community diagnostics, feasibility studies, scenario planning and multi-stakeholder engagement.")}{card("chart","Modeling &amp; analytics","System dynamics modeling, nexus mapping, leverage points and resilience forecasting.")}{card("layers","Project implementation","Full-cycle design and management, monitoring, evaluation, and adaptive learning.")}{card("book","Capacity building &amp; education","Custom training, professional education in systems thinking, toolkits and playbooks.")}</div>
-<p style="margin-top:32px" class="rv"><a class="link" href="services.html">All services &rarr;</a></p>
+<section class="sec alt"><div class="wrap method-layout">
+<div class="rv"><h2>Listen. Model. Learn.</h2><p class="lead" style="margin-top:18px">We combine local knowledge with systems tools, then adapt as evidence emerges.</p><p style="margin-top:24px"><a class="link" href="approach.html">Explore our full approach &rarr;</a></p></div>
+<ol class="method-flow rv"><li><span>1</span><div><h3>Listen</h3><p>Start with people, priorities and place.</p></div></li><li><span>2</span><div><h3>Model</h3><p>Make relationships and leverage points visible.</p></div></li><li><span>3</span><div><h3>Learn</h3><p>Measure, adapt and strengthen ownership.</p></div></li></ol>
 </div></section>
 
 <section class="sec"><div class="wrap">
-{head("Two organizations, one systems practice","CGSC models it. Regena proves it.","Common Ground Solutions Center leads diagnostics, modeling and peacebuilding. Regena Systems Africa designs, builds, operates and measures in Uganda, and has the final say on whether a system can pay for its own upkeep.")}
-<div class="grid g2">
-<div class="org cg rv"><p class="where">United States</p><h3>Common Ground Solutions Center, LLC</h3><ul><li>Mission-driven consultancy and capacity-building platform</li><li>Ten-stage, systems-aware diagnostic methodology</li><li>Two decades of leadership in engineering for development</li><li>Convening reach across governments, foundations and global partners</li></ul></div>
-<div class="org rg rv"><p class="where">Uganda</p><h3><a href="{REGENA}" target="_blank" rel="noopener" style="text-decoration:none">Regena Systems Africa Ltd</a></h3><ul><li>Community engineering: design, build, commission, maintain</li><li>Water, sanitation, energy, resource recovery, shelter and food systems</li><li>Operating sites, building first delivered contracts</li><li>Paid service contracts with measured, published uptime</li></ul></div></div>
-<p style="margin-top:32px" class="rv"><a class="link" href="partnership.html">How the partnership works &rarr;</a></p>
+<div class="section-intro rv"><h2>Support from first diagnosis to lasting results.</h2></div>
+<div class="grid g4 service-cards">{card("compass","Strategic Design &amp; Planning","Community diagnostics, participatory assessment, and feasibility studies designed to identify leverage points for long-term synergistic impact.")}{card("chart","Modeling &amp; Analytics","System dynamics modeling, nexus mapping, and resilience forecasting tools to support data-driven decision-making and future-proof development.")}{card("layers","Project Implementation","Full-cycle project design, management, and adaptive learning to ensure technical excellence and community ownership throughout the project lifecycle.")}{card("book","Capacity Building &amp; Education","Custom training programs and professional education in systems thinking and peace-sustainability leadership for governments and communities.")}</div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-{head("What sets our practice apart","Differentiators")}
-<div class="grid g3">{card("link","Nexus thinking","We explicitly bridge peacebuilding, sustainability, and climate adaptation.")}{card("people","Community ownership","We emphasize deep participation and genuine local agency.")}{card("scale","Ethical alignment","Compassion, dignity, and justice are foregrounded in decision-making.")}{card("chart","Systemic tools","Modeling and scenario-based methods rarely seen in peacebuilding work.")}{card("globe","Global to local","We develop proofs of concept that travel from global insight to local reality.")}{card("leaf","Local wisdom","We adapt to context while maintaining global relevance.")}</div>
+<section class="sec partnership-home"><div class="wrap">
+<div class="section-intro rv"><h2>CGSC models it. Regena proves it.</h2><p class="lead">One systems practice, with clear roles on each side.</p></div>
+<div class="partnership-flow rv">
+<div><span>United States</span><h3>Common Ground Solutions Center</h3><p>Diagnostics, strategy, peacebuilding and capacity development.</p></div>
+<div class="partnership-arrow" aria-hidden="true">&#8594;</div>
+<div><span>Uganda</span><h3><a href="{REGENA}" target="_blank" rel="noopener">Regena Systems Africa</a></h3><p>Engineering, delivery, operation and measured field performance.</p></div>
+</div><p style="margin-top:32px" class="rv"><a class="link light-link" href="partnership.html">How the partnership works &rarr;</a></p>
 </div></section>
-'''+cta("Navigate complexity with us","If you are looking for a partner to help you do development differently, we invite you to join us.",WORK+ALSO)
-    page("index.html","Common Ground Solutions Center | Systems thinking for peace, sustainability and human security","Common Ground Solutions Center helps communities, governments and allies co-create systems-aware solutions. In partnership with Regena Systems Africa.",b,hero)
+'''+cta("Turn complexity into a practical way forward","Tell us about the challenge, the community and the partners involved.",WORK+ALSO)
+    page("index.html","Common Ground Solutions Center | Transformative, systemic and compassionate solutions","Systems thinking, community engineering and locally owned solutions for development and peace.",b,hero)
 
 # ---------------- ABOUT
 def about():
@@ -289,9 +298,9 @@ def partnership():
 
 # ---------------- CONTACT
 def contact():
-    b=f'''<section class="sec"><div class="wrap split">
-<div class="rv"><p class="eyebrow">Get in touch</p><h2 style="margin-top:12px">Navigate complexity with clarity, compassion, and rigor</h2><p class="lead" style="margin-top:16px">If you are looking for a partner to help you do development differently, we invite you to join us.</p>
-<div style="margin-top:32px">
+    b=f'''<section class="sec"><div class="wrap contact-layout">
+<div class="card contact-summary rv"><p class="eyebrow">Get in touch</p><h2>Start a conversation</h2><p>Contact the team directly or use the enquiry form.</p>
+<div class="contact-people">
 <div class="contact-line">{ic("people")}<div><small>Contact</small><strong>Bernard Amadei, PhD, NAE</strong><br><a href="tel:+13039298167">+1 303-9298167</a><br><a href="mailto:{CGSC_EMAIL}">{CGSC_EMAIL}</a></div></div>
 <div class="contact-line" style="border-bottom:1px solid var(--line)">{ic("people")}<div><small>Contact</small><strong>Peter Nzabanita, MS</strong><br><a href="tel:+256784290258">+256-784290258</a><br><a href="mailto:{PETER_EMAIL}">{PETER_EMAIL}</a></div></div></div></div>
 <div class="card rv" id="enquire" style="padding:36px"><h3 style="font-family:var(--serif);font-size:1.5rem">Work with us</h3><p style="margin-bottom:20px">Tell us about the community, the challenge and who is involved.</p>
